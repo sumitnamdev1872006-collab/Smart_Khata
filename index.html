@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Khata - Budget &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+
+    <header class="navbar">
+      <h1>Smart Khata</h1>
+      <p class="subtitle">Track your income and daily expenses</p>
+    </header>
+
+    <!-- top summary boxes -->
+    <section class="summary-cards">
+      <div class="card metric-card">
+        <span class="label">Total Income</span>
+        <h2 id="total-income" class="text-income">Rs 0</h2>
+      </div>
+      <div class="card metric-card">
+        <span class="label">Total Expense</span>
+        <h2 id="total-expense" class="text-expense">Rs 0</h2>
+      </div>
+      <div class="card metric-card">
+        <span class="label">Net Balance</span>
+        <h2 id="net-balance">Rs 0</h2>
+      </div>
+    </section>
+
+    <div class="main-grid">
+
+      <div class="column">
+        <!-- add / edit form -->
+        <div class="card">
+          <h3 id="form-title">Add Transaction</h3>
+          <form id="tx-form">
+            <input type="hidden" id="tx-id" value="">
+
+            <input type="text" id="desc" placeholder="Description (Subji, Cab fare, Salary)" required>
+
+            <div class="input-row">
+              <input type="number" id="amount" placeholder="Amount" step="1" min="1" required>
+              <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+
+            <div class="input-row">
+              <input type="text" id="category" placeholder="Category (Food, Travel...)" required>
+              <input type="date" id="date" required>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" id="submit-btn" class="btn btn-primary">Save</button>
+              <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- pie chart -->
+        <div class="card">
+          <h3>Expense by Category</h3>
+          <div class="chart-wrapper">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Transactions</h3>
+            <span id="record-count" class="badge">0 items</span>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="search-input" placeholder="Search...">
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+
+          <!-- category percentage -->
+          <div id="breakdown-container" class="breakdown-wrapper"></div>
+
+          <ul id="tx-list" class="transaction-list"></ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

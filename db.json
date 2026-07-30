@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "description": "Salary",
+    "amount": 45000.0,
+    "type": "income",
+    "category": "Job",
+    "date": "2026-07-01"
+  },
+  {
+    "id": 2,
+    "description": "Flat rent",
+    "amount": 12000.0,
+    "type": "expense",
+    "category": "Housing",
+    "date": "2026-07-02"
+  },
+  {
+    "id": 3,
+    "description": "Groceries",
+    "amount": 3500.0,
+    "type": "expense",
+    "category": "Food",
+    "date": "2026-07-05"
+  },
+  {
+    "id": 4,
+    "description": "Cab fare",
+    "amount": 1200.0,
+    "type": "expense",
+    "category": "Travel",
+    "date": "2026-07-30"
+  },
+  {
+    "id": 5,
+    "description": "subzi",
+    "amount": 1200.0,
+    "type": "expense",
+    "category": "food",
+    "date": "2026-07-30"
+  }
+]
